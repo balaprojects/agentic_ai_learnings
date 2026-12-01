@@ -1,14 +1,30 @@
+### What is an agentic system?
 Agentic System lets the model choose the next action based on the goal and the results it sees. For LLM, memory is external, long-term memory comes from the application storing and retrieving information.
-MCP toolkit provides 3 core primitives, action-oriented tools, read-only resources and reusable prompts. MCP Lifecycle has 3 phases that makes the communication between client and server consistent. 
-	1. Initialisation: It ensures both the client and server are compatible. 
-	2. Operation: This continues until one of the either decides to end the conversation.
-	3. Shutdown: Termination mechanism depends on the transport being used.
 
+MCP toolkit provides 3 core primitives, 
+- action-oriented tools, 
+- read-only resources and 
+- reusable prompts. 
+
+MCP Lifecycle has 3 phases that makes the communication between client and server stateful and reliable. 
+- Initialisation: Client sends `initialize` the server replies with its capabilities and protocol version then the client confirms.
+- Operation: Requests, responses and notifications flow back and forth while the session stays open.
+- Shutdown: The transport closes the session rather than MCP using dedicated shutdown messages.
+
+Handling the unexpected: Errors and Timeouts
+- Protocol level problems return JSON-RPC errors with a code and message while tool execution failures return normal result with isError: true.
+- Client should set request timeout and send cancellation notifications when a request is no longer needed.
+
+```
+MCP is designed for agentic workflow with runtime capability discovery,
+a shared vocabulary of tools, resources and prompts,
+and JSON RPC messages carried over stdio or streamable HTTP transports.
+``` 
 
 In MCP architecture, software components taken one of the three main roles,
-	1. Host	: Central environment that manages user sessions, security.
-	2. Client	: Component that reasons about tasks, makes MCP requests, handle responses.
-	3. Server	: Exposes capabilities like resources, tools and prompts.
+- Host		: Central environment that manages user sessions, security.
+- Client	: Component that reasons about tasks, makes MCP requests, handle responses.
+- Server	: Exposes capabilities like resources, tools and prompts.
 
 MCP Prompts lets the server provide reusable instruction to the model. Prompts control the model behaviour.
 
