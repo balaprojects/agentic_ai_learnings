@@ -1,6 +1,7 @@
 ### What is an agentic system?
 Agentic System lets the model choose the next action based on the goal and the results it sees. For LLM, memory is external, long-term memory comes from the application storing and retrieving information.
 
+### MCP
 MCP toolkit provides 3 core primitives, 
 - action-oriented tools, 
 - read-only resources and 
@@ -26,7 +27,14 @@ In MCP architecture, software components taken one of the three main roles,
 - Client	: Component that reasons about tasks, makes MCP requests, handle responses.
 - Server	: Exposes capabilities like resources, tools and prompts.
 
-MCP Prompts lets the server provide reusable instruction to the model. Prompts control the model behaviour.
+### Prompts
+- MCP Prompts lets the server provide reusable instruction to the model. Prompts control the model behaviour.
+- User can trigger reusable workflows instead of writing long instructions every time. Tools are agent initiated actions, while prompts are user initiated templates that server returns and the client sends to the model.
+- Prompt turns repeated tasks into discoverable, structured workflows that improve usability and orchestration.
+
+### Resources
+- MCP resources are discoverable read-only datasources that a server can expose.
+- Think of resources as files on agent's virtual desk.
 
 Below is sequence of tasks for MCP client creation,
 Part 1: Build the chain for the LLM w/ tools to take the prompt.
